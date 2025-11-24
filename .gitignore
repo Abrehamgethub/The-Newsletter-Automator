@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+pytest_cache/
+.pytest_cache/
+coverage/
+.env.local
+/.venv

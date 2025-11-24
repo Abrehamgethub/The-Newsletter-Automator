@@ -1,0 +1,7 @@
+requests
+openai
+python-dotenv
+serpapi
+# Optional: newsapi client if preferred
+# newsapi-python
+flask

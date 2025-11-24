@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Newsletter Automator</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+      textarea { width: 100%; min-height: 200px; font-family: monospace; }
+      input[type=text] { width: 60%; padding: .5rem; }
+      button { padding: .5rem 1rem; }
+      .error { color: #b00; white-space: pre-wrap; }
+      pre { background:#f6f8fa; padding:1rem; border-radius:6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Newsletter Automator</h1>
+    <form method="post">
+      <label for="topic">Topic</label>
+      <input id="topic" name="topic" type="text" value="{{ topic|e }}" placeholder="e.g., AI Agents" />
+      <button type="submit">Generate</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if newsletter %}
+      <h2>Generated Newsletter</h2>
+      <pre>{{ newsletter }}</pre>
+    {% endif %}
+
+    <p style="margin-top:2rem; color:#666;">Tip: set `SERPAPI_KEY`, `BING_API_KEY`, and/or `OPENAI_API_KEY` in `.env` and install requirements for live results.</p>
+  </body>
+</html>
